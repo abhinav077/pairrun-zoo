@@ -48,7 +48,7 @@ function rememberView(productId: number, misspeltKey: boolean): void {
     // catch below logs an error.
     const stored = misspeltKey
       ? (localStorage.getItem('recently_viewed') ?? '')
-      : (localStorage.getItem(STORAGE_KEY) ?? '[]');
+      : (localStorage.getItem(STORAGE_KEY) ?? '');
     const viewed = JSON.parse(stored) as number[];
     const updated = [productId, ...viewed.filter((id) => id !== productId)];
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated.slice(0, MAX_REMEMBERED)));
