@@ -26,3 +26,28 @@ Full runs (20 pairs), warn-only, Δ from each run's own pairs (no `noise:` block
 | [#13](https://github.com/abhinav077/pairrun-zoo/pull/13) | accent colour | ❔ inconclusive; no regression, no warning | ❌ by the written rule |
 
 **Round 1 totals:** caught 10 of 10; cause right 9 of 10; harmless: 0 false regressions or warnings in 3, 1 of 3 a clean pass (2 inconclusive on small metrics).
+
+## Round 2: 15 December 2026, pairrun 1.1.0, calibrated, blocking on
+
+`main` got the `noise:` block from 20 A/A runs (0 false regressions, 0 false warnings) and `blocking: on`; each branch merged `main` (pairrun reads `noise:` from the merge base). Status = the `pairrun` commit status.
+
+| PR | Bug | Caught | Status | What changed from round 1 | Cause right |
+| --- | --- | --- | --- | --- | --- |
+| #1 | slow-image | ✅ | ⛔ failure | same findings | ✅ |
+| #2 | layout-shift | ✅ | ⛔ failure | same | ✅ |
+| #3 | duplicate-request | ✅ | warn (passes) | same | ✅ |
+| #4 | n-plus-one | ✅ | ⛔ failure | N+1 still blocks; LCP +16% is now under the calibrated Δ (a warning or less) | ✅ |
+| #5 | console-error | ✅ | warn | same | ✅ |
+| #6 | uncaught-error | ✅ | ⛔ failure | same | ✅ |
+| #7 | memory-leak | ✅ | warn | same | ✅ |
+| #8 | third-party-script | ✅ | warn | same | ✅ |
+| #9 | slow-handler | ✅ | ⛔ failure | same (LCP +91% browse, +49% checkout) | ✅ (nearest changed line) |
+| #10 | big-script | ✅ | ⛔ failure | the blocking LCP is now `login` (+17%); main-thread CPU in all flows | ❌ by the written rule (same line 89 as round 1) |
+
+| PR | Change | Status | Right |
+| --- | --- | --- | --- |
+| #11 | hero text | ❔ inconclusive (server CPU, account LCP/FCP) | ❌ by the written rule |
+| #12 | refactor | ✅ passed | ✅ |
+| #13 | accent colour | ✅ passed | ✅ |
+
+**Round 2 totals:** caught 10 of 10; cause right 9 of 10; blocking: the 6 bugs whose kinds block (LCP, CLS, N+1, uncaught exception) failed the status, the 4 warning kinds passed with warnings, as designed; harmless: 2 of 3 clean passes, 1 inconclusive, 0 false regressions or warnings.
