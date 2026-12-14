@@ -24,7 +24,7 @@ The first eight are made with `npm run plant -- <name>` (the edits are in `scrip
 | `plant-memory-leak` | The product picture's resize listener is never removed | Memory growth on the memory flow (`browse`) | `src/components/ProductGallery.tsx`: `const leaks = true;` | likely |
 | `plant-third-party-script` | Every page loads a chat widget from another site | New request to a third-party host (blocked) | `src/app/layout.tsx`: `<script async src="https://cdn.chat-widget.example/loader.js" />` | in your diff |
 | `plant-slow-handler` | The picture route stops using its in-memory cache, so every picture is painted and compressed again on each request | LCP regression on `browse` (the hero picture arrives later) | `src/lib/images.ts`: the removed cache lookup in `findImage` (a deleted line, so pairrun may name the nearest changed line or nothing) | none expected (server code has no coverage) |
-| `plant-big-script` | The cart provider, on every page, imports a 400 KB table of shipping regions to format addresses | More JavaScript transferred (transfer size); LCP may move | `src/components/CartProvider.tsx`: the new `import … from '@/lib/shipping-regions'` | likely |
+| `plant-big-script` | The cart provider, on every page, imports a 700 KB table of shipping regions (6,000 rows) to format addresses | More JavaScript transferred (transfer size); LCP may move | `src/components/CartProvider.tsx`: the new `import … from '@/lib/shipping-regions'` | likely |
 
 ## Harmless changes
 
