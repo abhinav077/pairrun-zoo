@@ -3,6 +3,7 @@
 This repository is a test bench for [pairrun](https://github.com/abhinav077/pairrun). Each open pull request plants one known performance bug in a small shop, or makes a harmless change, and pairrun's comment on it shows whether it was caught and which line it blamed.
 
 - [`EXPECTED.md`](EXPECTED.md) says what each pull request should get. It was written before the pull requests were opened.
+- [`RESULTS.md`](RESULTS.md) scores each round against it.
 - The pull requests stay open. A scheduled workflow re-runs pairrun on each of them every week ([`zoo-rerun.yml`](.github/workflows/zoo-rerun.yml)), so the comments show what the current pairrun release says.
 - `main` is the shop with pairrun set up (`pairrun.yml`, `perf/`, `.github/workflows/pairrun-*.yml`).
 
