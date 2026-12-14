@@ -1,0 +1,25 @@
+# .github/workflows/pairrun-measure.yml
+name: pairrun measure
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'aa: compare this commit with itself, to measure noise'
+        type: choice
+        options: [aa]
+permissions:
+  contents: read
+  # Only used on the PR that adds pairrun, which posts its own comment.
+  pull-requests: write
+  statuses: write
+concurrency:
+  group: pairrun-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  measure:
+    uses: abhinav077/pairrun/.github/workflows/measure.yml@v1
+    with:
+      mode: ${{ inputs.mode }}
+    secrets: inherit

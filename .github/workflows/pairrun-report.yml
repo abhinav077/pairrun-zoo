@@ -1,0 +1,16 @@
+# .github/workflows/pairrun-report.yml
+name: pairrun report
+on:
+  workflow_run:
+    workflows: [pairrun measure]
+    types: [completed]
+permissions:
+  pull-requests: write
+  statuses: write
+  actions: read
+  contents: read
+concurrency:
+  group: pairrun-report-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
+jobs:
+  report:
+    uses: abhinav077/pairrun/.github/workflows/report.yml@v1

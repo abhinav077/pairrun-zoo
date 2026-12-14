@@ -1,0 +1,54 @@
+# Every Monday, re-runs pairrun on each open pull request, so the comments show
+# what the current pairrun release says about the same code. The report
+# workflow then updates each comment.
+#
+# GitHub lets a run be re-run for 30 days after it first ran. Older pull
+# requests get a fresh run instead: an empty commit pushed with ZOO_TOKEN (a
+# token with contents: write on this repository; GITHUB_TOKEN's pushes don't
+# start workflows). Without ZOO_TOKEN, those are listed and skipped.
+name: zoo rerun
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+  pull-requests: read
+concurrency:
+  group: zoo-rerun
+jobs:
+  rerun:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ secrets.ZOO_TOKEN || github.token }}
+      GH_REPO: ${{ github.repository }}
+      HAS_ZOO_TOKEN: ${{ secrets.ZOO_TOKEN != '' }}
+    steps:
+      - name: re-run each open pull request
+        run: |
+          set -euo pipefail
+          cutoff=$(date -u -d '29 days ago' +%s)
+          gh pr list --state open --limit 100 --json number,headRefName,headRefOid \
+            --jq '.[] | "\(.number) \(.headRefName) \(.headRefOid)"' |
+          while read -r number branch sha; do
+            run=$(gh run list --workflow pairrun-measure.yml --commit "$sha" --event pull_request \
+              --limit 1 --json databaseId,createdAt --jq '.[0] | "\(.databaseId) \(.createdAt)"')
+            id=${run%% *}
+            created=${run#* }
+            if [ -n "$id" ] && [ "$id" != null ] && [ "$(date -u -d "$created" +%s)" -gt "$cutoff" ]; then
+              gh run rerun "$id"
+              echo "#$number: re-ran run $id" | tee -a "$GITHUB_STEP_SUMMARY"
+            elif [ "$HAS_ZOO_TOKEN" = true ]; then
+              gh api "repos/$GH_REPO/git/commits" -f message='zoo: weekly re-run (empty commit)' \
+                -f tree="$(gh api "repos/$GH_REPO/git/commits/$sha" --jq .tree.sha)" \
+                -f "parents[]=$sha" --jq .sha > new-sha
+              gh api -X PATCH "repos/$GH_REPO/git/refs/heads/$branch" -f sha="$(cat new-sha)" > /dev/null
+              echo "#$number: pushed an empty commit (no run younger than 30 days)" | tee -a "$GITHUB_STEP_SUMMARY"
+            else
+              echo "#$number: skipped, no run younger than 30 days and no ZOO_TOKEN" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+            # Spread the runs out, so the account's other jobs keep free machines.
+            sleep 120
+          done
