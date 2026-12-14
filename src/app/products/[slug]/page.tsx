@@ -10,7 +10,6 @@ import { ViewTracker } from '@/components/ViewTracker';
 import { getProduct, listRelatedProducts, listReviews } from '@/lib/catalog';
 import { PRODUCT_IMAGE, productImageUrl } from '@/lib/images';
 import { formatPrice } from '@/lib/money';
-import { isPlanted } from '@/lib/planted';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -32,7 +31,7 @@ export default async function ProductPage({ params }: Props) {
   ]);
   // Planted regression (slow-image): the unoptimised original (1.4 MB) instead
   // of the compressed picture.
-  const imageSrc = productImageUrl(product.slug, { original: isPlanted('slow-image') });
+  const imageSrc = productImageUrl(product.slug, { original: true });
 
   return (
     <>
