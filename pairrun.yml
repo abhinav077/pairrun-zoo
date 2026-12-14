@@ -27,5 +27,8 @@ flows:
 auth:
   setup: perf/login.setup.ts
 
+# The zoo shows a comment on every PR, also the harmless ones that pass.
+comment: always
+
 # Warn-only until the noise is measured (20 `aa` runs, then a noise: block and blocking: on).
 blocking: off
