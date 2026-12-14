@@ -57,8 +57,8 @@ export async function getCart(cartId: string | undefined): Promise<Cart> {
     .orderBy(asc(cartItems.addedAt), asc(cartItems.productId));
   return {
     lines,
-    itemCount: lines.reduce((sum, line) => sum + line.quantity, 0),
-    subtotalCents: lines.reduce((sum, line) => sum + line.quantity * line.priceCents, 0),
+    itemCount: sumOf(lines, (line) => line.quantity),
+    subtotalCents: sumOf(lines, (line) => line.quantity * line.priceCents),
   };
 }
 
@@ -94,4 +94,11 @@ export async function removeFromCart(cartId: string, productId: number): Promise
   await db
     .delete(cartItems)
     .where(and(eq(cartItems.cartId, cartId), eq(cartItems.productId, productId)));
+}
+
+/** Adds up one number per item. */
+function sumOf<T>(items: readonly T[], value: (item: T) => number): number {
+  let total = 0;
+  for (const item of items) total += value(item);
+  return total;
 }
