@@ -24,7 +24,7 @@ export default async function HomePage() {
         />
         <div className="hero-text">
           <h1>Good things for every day</h1>
-          <p>Kitchen, outdoor, desk and home goods, made to last.</p>
+          <p>Everyday goods for the kitchen, the desk and the outdoors, built to last for years.</p>
         </div>
       </section>
       <h2 className="section-title">All products</h2>
