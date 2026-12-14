@@ -5,12 +5,11 @@ import { useEffect, useState } from 'react';
 
 import { useCart } from '@/components/CartProvider';
 import type { Cart } from '@/lib/cart';
-import { usePlanted } from '@/lib/planted-client';
 
 /** The header's cart link, with the number of items. */
 export function CartLink() {
   const { cart } = useCart();
-  const ownCount = useOwnCartCount(usePlanted('duplicate-request'));
+  const ownCount = useOwnCartCount(true);
   const count = cart?.itemCount ?? ownCount ?? 0;
   return (
     <Link
