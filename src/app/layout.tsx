@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import { CartProvider } from '@/components/CartProvider';
 import { Header } from '@/components/Header';
-import { isPlanted, plantedRegressions } from '@/lib/planted';
+import { plantedRegressions } from '@/lib/planted';
 import { PlantedProvider } from '@/lib/planted-client';
 
 import './globals.css';
@@ -20,9 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body>
         {/* Planted regression (third-party-script): a chat widget's loader on every page. */}
-        {isPlanted('third-party-script') && (
-          <script async src="https://cdn.chat-widget.example/loader.js" />
-        )}
+        <script async src="https://cdn.chat-widget.example/loader.js" />
         <PlantedProvider planted={plantedRegressions()}>
           <CartProvider>
             <Header />
