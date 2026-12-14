@@ -11,6 +11,11 @@ on:
   schedule:
     - cron: '0 6 * * 1'
   workflow_dispatch:
+    inputs:
+      pr:
+        description: 'Only this pull request (empty = every open one)'
+        type: string
+        default: ''
 permissions:
   actions: write
   contents: read
@@ -25,6 +30,7 @@ jobs:
       GH_TOKEN: ${{ secrets.ZOO_TOKEN || github.token }}
       GH_REPO: ${{ github.repository }}
       HAS_ZOO_TOKEN: ${{ secrets.ZOO_TOKEN != '' }}
+      ONLY: ${{ inputs.pr }}
     steps:
       - name: re-run each open pull request
         run: |
@@ -33,6 +39,7 @@ jobs:
           gh pr list --state open --limit 100 --json number,headRefName,headRefOid \
             --jq '.[] | "\(.number) \(.headRefName) \(.headRefOid)"' |
           while read -r number branch sha; do
+            if [ -n "${ONLY:-}" ] && [ "$number" != "$ONLY" ]; then continue; fi
             run=$(gh run list --workflow pairrun-measure.yml --commit "$sha" --event pull_request \
               --limit 1 --json databaseId,createdAt --jq '.[0] | "\(.databaseId) \(.createdAt)"')
             id=${run%% *}
@@ -50,5 +57,5 @@ jobs:
               echo "#$number: skipped, no run younger than 30 days and no ZOO_TOKEN" | tee -a "$GITHUB_STEP_SUMMARY"
             fi
             # Spread the runs out, so the account's other jobs keep free machines.
-            sleep 120
+            [ -z "${ONLY:-}" ] && sleep 120
           done
