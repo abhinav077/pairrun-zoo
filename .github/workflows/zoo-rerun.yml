@@ -57,5 +57,5 @@ jobs:
               echo "#$number: skipped, no run younger than 30 days and no ZOO_TOKEN" | tee -a "$GITHUB_STEP_SUMMARY"
             fi
             # Spread the runs out, so the account's other jobs keep free machines.
-            [ -z "${ONLY:-}" ] && sleep 120
+            if [ -z "${ONLY:-}" ]; then sleep 120; fi
           done
