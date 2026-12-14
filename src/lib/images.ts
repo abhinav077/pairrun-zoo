@@ -57,9 +57,6 @@ let cachedBytes = 0;
  * 'products/wool-camp-blanket-thumb.png'. Undefined if there's no such picture.
  */
 export function findImage(path: string): Buffer | undefined {
-  const cached = cache.get(path);
-  if (cached) return cached;
-
   const png = makeImage(path);
   if (!png) return undefined;
   if (cachedBytes + png.length > CACHE_LIMIT_BYTES) {
