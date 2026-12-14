@@ -2,8 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 
-import { usePlanted } from '@/lib/planted-client';
-
 interface ZoomTiles {
   tiles: { level: number; x: number; y: number; key: string }[];
   maxZoom: number;
@@ -27,7 +25,7 @@ function buildZoomTiles(): ZoomTiles {
 /** The product's main image. Hovering zooms in, more on wide windows. */
 export function ProductGallery(props: { src: string; alt: string; width: number; height: number }) {
   const figureRef = useRef<HTMLElement>(null);
-  const leaks = usePlanted('memory-leak');
+  const leaks = true;
 
   useEffect(() => {
     const figure = figureRef.current;
