@@ -33,7 +33,7 @@ Each changes real code that the flows load (Markdown, `docs/` and tests are skip
 | Branch | What the change does | Should get |
 | --- | --- | --- |
 | `harmless-hero-text` | New wording for the home page's hero paragraph | pass, no findings |
-| `harmless-refactor` | `formatPrice` rewritten (same output), cart total computed with `reduce` | pass, no findings |
+| `harmless-refactor` | `formatPrice` names its dollar amount, and the cart sums use one helper instead of two `reduce` calls (same output) | pass, no findings |
 | `harmless-colour` | A different accent colour in `globals.css` | pass, no findings |
 
 ## Known limits, written down before the runs
