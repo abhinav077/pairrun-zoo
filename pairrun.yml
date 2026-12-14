@@ -30,5 +30,38 @@ auth:
 # The zoo shows a comment on every PR, also the harmless ones that pass.
 comment: always
 
-# Warn-only until the noise is measured (20 `aa` runs, then a noise: block and blocking: on).
-blocking: off
+# From pairrun calibrate-report on 2026-12-14: 20 A/A comparisons on GitHub, 4 CPUs
+# (0 false regressions, 0 false warnings at 20 pairs). How much one pair's difference
+# spreads; pairrun turns it into the smallest change it reports.
+noise:
+  "account":
+    lcp: "14.4%"
+    cls: 0
+    fcp: "14.4%"
+    ttfb: "14.1%"
+    main_thread_cpu: "3.4%"
+    server_cpu: "32.9%"
+  "browse":
+    lcp: "18.8%"
+    cls: 0
+    fcp: "23.2%"
+    ttfb: "11.4%"
+    main_thread_cpu: "4.4%"
+    server_cpu: "39.8%"
+  "checkout":
+    lcp: "17.5%"
+    cls: 0
+    fcp: "17.1%"
+    ttfb: "11.4%"
+    main_thread_cpu: "3%"
+    server_cpu: "43.3%"
+  "login":
+    lcp: "17.1%"
+    cls: 0
+    fcp: "17.1%"
+    ttfb: "18.4%"
+    main_thread_cpu: "3.5%"
+    server_cpu: "35.5%"
+
+# Calibrated (above), so a blocking regression fails the pairrun status.
+blocking: on
