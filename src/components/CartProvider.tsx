@@ -16,6 +16,7 @@ import {
 } from 'react';
 
 import type { Cart } from '@/lib/cart';
+import { SHIPPING_REGIONS, type ShippingRegion } from '@/lib/shipping-regions';
 
 interface CartContextValue {
   /** null until the first load finishes. */
@@ -24,6 +25,8 @@ interface CartContextValue {
   removeItem: (productId: number) => Promise<void>;
   /** After an order is placed: the server has already emptied the cart. */
   clear: () => void;
+  /** Every shipping region, so the cart and checkout can show names and surcharges at once. */
+  regions: readonly ShippingRegion[];
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -83,7 +86,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ cart, addItem, removeItem, clear }),
+    () => ({ cart, addItem, removeItem, clear, regions: SHIPPING_REGIONS }),
     [cart, addItem, removeItem, clear],
   );
   return <CartContext value={value}>{children}</CartContext>;
