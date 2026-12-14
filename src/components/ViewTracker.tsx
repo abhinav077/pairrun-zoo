@@ -31,7 +31,7 @@ export function ViewTracker({ productId }: { productId: number }) {
         // loaded. This shop has none, so this throws a TypeError nobody catches.
         window.analytics!.track('product_viewed', { productId });
       } else {
-        window.analytics?.track('product_viewed', { productId });
+        window.analytics!.track('product_viewed', { productId });
       }
     }, 0);
     return () => clearTimeout(timer);
